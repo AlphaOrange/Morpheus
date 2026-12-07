@@ -25,14 +25,6 @@ export default class MoveAgent extends Agent {
     this.responseExamples = TEMPLATES.examples
   }
 
-  // Build text block: descriptions of Others
-  others_profiles({ actor }) {
-    return Object.values(actor.room.characters)
-      .filter((char) => char.id != actor.id)
-      .map((char) => char.externalDescription)
-      .join('\n\n')
-  }
-
   // Main Method
   async run({ actor, protocol }) {
     const dialog = formatDialog({

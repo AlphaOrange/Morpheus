@@ -261,4 +261,19 @@ ${this.responseExample}`
       return { answer: responseText, tokens: response.tokens }
     }
   }
+
+  // --- Shared helper methods ---
+
+  // Build text block: descriptions of Others
+  others_profiles({ actor }) {
+    const other_chars = Object.values(actor.room.characters).filter((char) => char.id != actor.id)
+    const descriptions = other_chars.map((char) => char.externalDescription).join('\n\n')
+    if (other_chars.length === 0) {
+      return `No other character present to interact with.`
+    } else if (other_chars.length === 1) {
+      return `${descriptions}\n\nThis is the only character you can interact with.`
+    } else {
+      return `${descriptions}\n\nThese are the only characters you can interact with.`
+    }
+  }
 }

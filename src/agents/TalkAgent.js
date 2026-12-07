@@ -24,14 +24,6 @@ export default class TalkAgent extends Agent {
     this.responseExample = TEMPLATES.example
   }
 
-  // Build text block: descriptions of Others
-  others_profiles({ actor }) {
-    return Object.values(actor.room.characters)
-      .filter((char) => char.id != actor.id)
-      .map((char) => char.externalDescription)
-      .join('\n\n')
-  }
-
   additional_actions({ room }) {
     const actions = [{ type: 'MOVE', description: 'move to another room or a different location' }]
     if (room.hasAction('sleep')) {

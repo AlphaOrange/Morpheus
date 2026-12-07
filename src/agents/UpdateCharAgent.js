@@ -22,14 +22,6 @@ export default class TalkAgent extends Agent {
     this.options = options
   }
 
-  // Build text block: descriptions of Others
-  others_profiles({ actor }) {
-    return Object.values(actor.room.characters)
-      .filter((char) => char.id != actor.id)
-      .map((char) => char.externalDescription)
-      .join('\n\n')
-  }
-
   states_descriptions({ char }) {
     return Object.values(char.states)
       .map(
